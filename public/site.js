@@ -76,4 +76,44 @@ if(eventForm) {
      }
     });
 }
-        
+
+const menuForm = document.getElementById('menuForm');
+if(menuForm) {
+    menuForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const name = document.getElementById('menuItemName').value;
+        const description = document.getElementById('menuItemDescription').value;
+        const price = document.getElementById('menuItemPrice').value;
+        const image = document.getElementById('menuItemImage').value;
+
+        //sends the new menu item to the API
+        const repsonse = await fetch('/api/v1/menu', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ name, description, price, image })
+        });
+        if (response.ok) {
+            alert('Menu item added successfully!');
+            menuForm.reset();
+        } else {
+            alert('Failed to add menu item. Please try again.');
+        }
+    });
+}
+//loading the menu for the homepage
+async function loadMenu() {
+    const menu = document.getElementById('menu');
+    const response = await fetch('/api/v1/menu');
+
+    if(!response.ok) {
+        menu.textContent = 'Menu unavailable';
+        return;
+    }
+    const data = await response.json();
+    console.log(data);
+}
+if (document.getElementById('menu')) {
+    loadMenu();
+}
