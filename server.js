@@ -4,18 +4,24 @@ const express = require('express');
 const {MongoClient, ObjectId } = require('mongodb');
 const app = express();
 app.use(express.json());
+app.use(express.static('public'));
 
 process.loadEnvFile(); //for the env file
 const client = new MongoClient(process.env.MONGODB_URI);
 const events = client.db('food-truck').collection('events');
 
 app.get('/', (req, res) => { // line loads the express
-  res.send('Welcome to my food truck!'); // then the next creates the app and stores it
+  res.sendFile(__dirname + '/public/index.htm'); 
 });
-
+app.get('/event/:eventId', (req, res) => {
+  res.sendFile(__dirname + '/public/event.htm');
+})
 app.get('/api/v1/events', async (req, res) => {
   const eventsList = await events.find().toArray();
   res.json({ events: eventsList });
+});
+app.get('/admin', (req, res) => {
+  res.sendFile(__dirname + '/public/admin.htm');
 });
 
 //Finds one event using the ID in the url
