@@ -102,9 +102,10 @@ async function loadMenu() {
     menuList.innerHTML = menu.map(menu => 
         `<a href="/menu/${menu.id}" class="menu-link" style="text-decoration: none; color: inherit; display: block;">
         <div class="item">
-          ${menu.image ? `<img src="${menu.image}" alt="${menu.name}">` : ''}
-          <h3>${menu.name} ${menu.price ? `- $${Number(menu.price).toFixed(2)}` : ''}</h3>
-          ${menu.description ? `<p>${menu.description}</p>` : ''}
+            ${menu.image ? `<img src="${menu.image}" alt="${menu.name}">` : ''}
+            <h3>${menu.name}</h3>
+            ${menu.description ? `<p>${menu.description}</p>` : ''}
+            ${menu.price ? `$${Number(menu.price).toFixed(2)}` : ''}
         </div>
       </a>`).join('')
 }
@@ -139,10 +140,10 @@ if (menuForm) {
     menuForm.addEventListener('submit', async function(e) {
         e.preventDefault();
 
-        const name = document.getElementById('menuName').value;
-        const description = document.getElementById('menuDescription').value;
-        const price = document.getElementById('menuPrice').value;
-        const image = document.getElementById('menuImage').value;
+        const name = document.getElementById('menuName').value
+        const description = document.getElementById('menuDescription').value
+        const price = document.getElementById('menuPrice').value
+        const image = document.getElementById('menuImage').value
 
         // Sends the new menu item to the API
         const response = await fetch('/api/v1/menu', {
@@ -154,12 +155,12 @@ if (menuForm) {
         });
 
         if (response.ok) {
-            menuStatus.textContent = 'Menu item added successfully!';
-            menuStatus.className = 'status success';
+            menuStatus.textContent = 'Menu item added successfully!'
+            menuStatus.className = 'status success'
             menuForm.reset()
         } else {
             menuStatus.textContent = 'Failed to add menu item. Please try again.'
-            menusStatus.className = 'status error'
+            menuStatus.className = 'status error'
         } 
     });
 }

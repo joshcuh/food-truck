@@ -18,9 +18,17 @@ body {
     box-sizing: border-box;
     display: flow-root;
 }
+
 .top {
     width: 100%;
-    height: 100%;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.top img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .menusection {
@@ -199,6 +207,7 @@ button:hover {
     border-radius: 6px;
     margin-bottom: 10px;
     width: 100%;
+    box-sizing: border-box;
 }
 
 .item img {
@@ -241,6 +250,7 @@ button:hover {
 
 .main-links {
     display: block;
+    width: fit-content;
     margin-left: auto;
     margin-bottom: 10px;
     padding: 10px 20px;
@@ -254,4 +264,27 @@ button:hover {
 
 #event-h2 {
     text-align: left;
+}
+
+#menu-details {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#menu-details {
+    margin-top: 20px;
+}
+
+/* Remove hover effects on Menu Management page */
+.menu-management button:hover {
+    background-color: darkred;
+    color: white;
+}
+
+.menu-management .item img:hover {
+    background-color: transparent;
+}
+
+#eventDetails {
+    text-align: center;
 }
