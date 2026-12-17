@@ -1,0 +1,37 @@
+[
+    {   
+        "id": 1, 
+        "name": "Taco",   
+        "description": "A delicious taco with your choice of meat and toppings.",
+        "price": 3.99,
+        "image": "https://as1.ftcdn.net/v2/jpg/02/59/76/90/1000_F_259769013_LF1z6BRvhxL5ZadRdEcZxtoy6q9Lx3m8.jpg"
+    },
+    {   
+        "id": 2, 
+        "name": "Burrito", 
+        "description": "A large burrito filled with rice, beans, meat, and cheese.",
+        "price": 7.99,
+        "image": "https://as1.ftcdn.net/v2/jpg/02/48/02/76/1000_F_248027618_JJ1D4wvr5hffQUbxyhCwVlE0eDT5w2B5.jpg"   
+    },
+    {   
+        "id": 3, 
+        "name": "Quesadilla", 
+        "description": "A grilled quesadilla filled with cheese and your choice of meat.", 
+        "price": 5.99,
+        "image": "https://i.etsystatic.com/9108840/r/il/921927/6541181418/il_1588xN.6541181418_d2dy.jpg"
+    },
+    {   
+        "id": 4, 
+        "name": "Nachos", 
+        "description": "A plate of nachos topped with cheese, jalapenos, and your choice of meat.",
+        "price": 6.99,
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzxoILQFwAjB6w47bDYPPNFKinv4SRhiqFRmFts0slGQ&s=10"
+    },
+    {   
+        "id": 5, 
+        "name": "Churros", 
+        "description": "A sweet treat of fried dough coated in cinnamon sugar.",
+        "price": 2.99,
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhS__5hR9PPPLtfFEpp6xLZ4ufZzGUlmuFYduujdyPeZShFsI98rciybu8&s=10"
+    }
+]

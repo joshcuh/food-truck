@@ -8,14 +8,17 @@
     <script src="/site.js" defer></script>
 </head>
 <body>
+      <div id="welcome"></div>
+
     <div id="wrapper">
+        <button type="button" class="main-links" onclick="window.location.href='/'">Back to Main Page</button> 
         <header class="top">
             <h1><img src="/img/Banner.png" width="100%"/></h1>
         </header>
 
         <h1>Admin</h1>
 
-        <h2>Add Event</h2>
+        <h2 id="event-h2">Add Event</h2>
         <form id="eventForm">
             <label for=""eventName">Event Name:</label>
             <input type="text" id="eventName" name="eventName" required><br><br>
@@ -26,9 +29,10 @@
             <label for="eventTime">Event Time:</label>
             <input type="time" id="eventTime" name="eventTime" required><br><br>
             <button type="submit">Add Event</button>
+            <div id="event-status" class="status"></div>
         </form>
 
-        <h2>Add menu item</h2>
+        <h2 id="event-h2">Add menu item</h2>
         <form id="menuForm">
             <label for="menuName">Item Name:</label>
             <input type="text" id="menuName" name="menuName" required><br><br>
@@ -39,9 +43,8 @@
             <label for="menuImage">Image URL:</label>
             <input type="text" id="menuImage" name="menuImage" required><br><br>
             <button type="submit">Add Menu Item</button>
+            <div id="menu-status" class="status"></div>
         </form>
-
-        <a href="/">Back to Home</a>
     </div>
 </body>
 </html>

@@ -9,36 +9,69 @@ body {
 #wrapper {
     margin-left: auto;
     margin-right: auto;
-    width: 1200px;
+    width: 90%;
+    height: auto;
     border: rgb(0, 0, 0) solid .2em;
     padding: .5cm;
-     background-color: #FFF2C6;
+    background-color: #FFF2C6;
     border-radius: 2%;
-    
-     
+    box-sizing: border-box;
+    display: flow-root;
 }
 .top {
     width: 100%;
     height: 100%;
-    
-  
-
 }
-.imgdess {
+
+.menusection {
+    width: 60%;
+    float:left;
+}
+
+.eventsection {
+    width: 30%;
+    float: right;
+}
+
+.content-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+}
+
+.foodtruck {
+    float: right;
+    width: 25%;
+    height: auto;
+    margin-bottom: 50px;
+}
+
+#imgdess {
     float: right;
     padding: 0%;
-    
     margin: 0 2% 2% 0;
     border-color: black;
     border-width: 1.5%;
     border-style: solid;
     box-shadow: rgb(0, 0, 0) 0px 0px 15px 1px;
+    width: 100%;
+    height: 100%;
 }
 li {
     list-style-type: none;
     padding-bottom: 1%;
     font-size: 120%;
     text-align: center;
+}
+h1 {
+    color: rgb(0, 0, 0);
+    text-align: center;
+     margin-top: -10px;
+     padding-bottom: 2% ;
+       letter-spacing: .07em;
+ 
 }
 h2 {
     color: rgb(0, 0, 0);
@@ -117,11 +150,11 @@ h3 {
     background-color: #e7ede7;
 }
 
-h1 + h2 {
+/* h1 + h2 {
     text-align: left;
     margin-top: 20px;
     padding-bottom: 0;
-}
+} */
 form {
     margin-bottom: 30px;
 }
@@ -148,12 +181,77 @@ button:hover {
 }
 
 #events {
-    width:75%;
+    width:100%;
     text-align: center;
     padding: 0;
 }
 
-#menu {
+#menu-list {
+    width: 100%;
     text-align: center;
     padding:0;
+}
+
+
+.item {
+    padding: 12px;
+    border: 1px solid black;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.item img {
+    width: 100%;
+    height: 250px;
+    object-fit: scale-down;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.item img:hover {
+    background-color: skyblue;
+}
+
+.item h3 {
+    margin: 0 0 5px;
+    font-size: medium;
+}
+
+.item p {
+    text-align: center;
+    margin: 4px 0;
+    color: #4b5563;
+    font-size: medium;
+}
+
+.status {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.error {
+    color: #dc2626;
+}
+
+.success {
+    color: #059669;
+}
+
+.main-links {
+    display: block;
+    margin-left: auto;
+    margin-bottom: 10px;
+    padding: 10px 20px;
+    background-color: darkred;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#event-h2 {
+    text-align: left;
 }
