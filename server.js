@@ -10,6 +10,7 @@ process.loadEnvFile(); //for the env file
 const client = new MongoClient(process.env.MONGODB_URI);
 const events = client.db('food-truck').collection('events');
 
+// set const menuItems to json with menu items 
 const menuItems = require('./data/menu_items.json')
 
 app.get('/', (req, res) => { // line loads the express
@@ -18,9 +19,12 @@ app.get('/', (req, res) => { // line loads the express
 app.get('/event/:eventId', (req, res) => {
   res.sendFile(__dirname + '/public/event.htm');
 })
+
+// frontend page routes (htm) for menu
 app.get('/menu', (request, response) => {
 response.sendFile(__dirname + '/public/menu.htm')
 })
+// frontend page routes (htm) for menuId of specific item
 app.get('/menu/:menuId', (request, response) => {
 response.sendFile(__dirname + '/public/menu.htm')
 })
@@ -28,9 +32,13 @@ app.get('/api/v1/events', async (req, res) => {
   const eventsList = await events.find().toArray();
   res.json({ events: eventsList });
 });
+
+// api route for menu. send entire menu item array to site
 app.get('/api/v1/menu', (request, response) => {
   response.send(menuItems);
 });
+
+// frontend page routes (htm) for admin
 app.get('/admin', (req, res) => {
   res.sendFile(__dirname + '/public/admin.htm');
 });
@@ -66,7 +74,7 @@ app.post('/api/v1/events', async (req, res) => {
   res.status(201).json({ message: 'Event created', eventId: result.insertedId });
 });
 
-//load menu for specific item using the ID
+//load menu for specific item using the ID. returns the item if found or an error if not. 
 app.get('/api/v1/menu/:id', async (request, response) => {
     const { id } = request.params
     const found = menuItems.find(p => p.id.toString() === id)
@@ -74,7 +82,7 @@ app.get('/api/v1/menu/:id', async (request, response) => {
     else response.send({ error: { message: `Could not find menu item with id: ${id}` }})
 })
 
-//add a new menu item to the menu
+//add a new menu item to the menu. generates new id based on current length of the array. pulls name, desc, price, and image from request body. pushes new objects into menuItems array and returns it (only in memory).
 app.post('/api/v1/menu', async (request, response) => {
   const id = menuItems.length + 1
   const { name, description, price, image } = request.body

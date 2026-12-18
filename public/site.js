@@ -49,7 +49,7 @@ if(document.getElementById('eventDetails')) {
     loadEventDetails();
 }
 
-//Handle add evenbt form
+//Handle add event form
 const eventForm = document.getElementById('eventForm');
 if(eventForm) {
     eventForm.addEventListener('submit', async function(e) {
@@ -77,23 +77,7 @@ if(eventForm) {
     });
 }
 
-//loading the menu for the homepage
-async function loadMenu() {
-    const menu = document.getElementById('menu');
-    const response = await fetch('/api/v1/menu');
-
-    if(!response.ok) {
-        menu.textContent = 'Menu unavailable';
-        return;
-    }
-    const data = await response.json();
-    console.log(data);
-}
-if (document.getElementById('menu')) {
-    loadMenu();
-}
-
-// load menu on main page and setting each item clickable to open on menu/id
+//loading the menu for the homepage. checks for id=menu, fetches api and logs results to webpage. Also set each item clickable to open on menu/id. 
 async function loadMenu() {
     const response = await fetch('/api/v1/menu')
     const menu = await response.json()
@@ -112,7 +96,7 @@ async function loadMenu() {
 
 loadMenu();
 
-// Load the selected menu item details
+// extracts menuId from the url, fetches api/v1/menu.:id and renders that specific item's details inside id=menu-details
 async function loadMenuDetails() {
     const menuId = window.location.pathname.split('/')[2];
     const response = await fetch ('/api/v1/menu/' + menuId)
@@ -133,6 +117,7 @@ async function loadMenuDetails() {
 
 loadMenuDetails();
 
+// listens for submissions on id="menuForm", send a POST request with new item details to api/v1/menu, and updates status message if it worked.
 const menuForm = document.getElementById('menuForm')
 const menuStatus = document.getElementById('menu-status')
 
